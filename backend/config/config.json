@@ -1,0 +1,41 @@
+{
+  "development": {
+    "username": "neondb_owner",
+    "password": "npg_I6XOu3FyLEZC",
+    "database": "neondb",
+    "host": "ep-noisy-thunder-ag7bem4v-pooler.c-2.eu-central-1.aws.neon.tech",
+    "dialect": "postgres",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    }
+  },
+  "test": {
+    "username": "neondb_owner",
+    "password": "npg_I6XOu3FyLEZC",
+    "database": "neondb",
+    "host": "ep-noisy-thunder-ag7bem4v-pooler.c-2.eu-central-1.aws.neon.tech",
+    "dialect": "postgres",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    }
+  },
+  "production": {
+    "username": "neondb_owner",
+    "password": "npg_I6XOu3FyLEZC",
+    "database": "neondb",
+    "host": "ep-noisy-thunder-ag7bem4v-pooler.c-2.eu-central-1.aws.neon.tech",
+    "dialect": "postgres",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    }
+  }
+}
