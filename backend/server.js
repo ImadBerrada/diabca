@@ -6,10 +6,12 @@ require('dotenv').config();
 
 const app = express();
 app.use(cors({
-  origin: [
-    'http://localhost:3000',
-    'http://127.0.0.1:3000'
-  ],
+  origin: process.env.NODE_ENV === 'production' 
+    ? [process.env.FRONTEND_URL, /\.vercel\.app$/]
+    : [
+        'http://localhost:3000',
+        'http://127.0.0.1:3000'
+      ],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
@@ -52,7 +54,19 @@ app.get('/', (req, res) => {
 const HOST = process.env.HOST || '0.0.0.0';
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, HOST, async () => {
-  await sequelize.sync();
-  console.log(`🚀 Serveur lancé sur http://${HOST}:${PORT}`);
-});
+// For Vercel, we need to export the app instead of listening
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, HOST, async () => {
+    await sequelize.sync();
+    console.log(`🚀 Serveur lancé sur http://${HOST}:${PORT}`);
+  });
+} else {
+  // Initialize database connection for production
+  sequelize.sync().then(() => {
+    console.log('Database synced for production');
+  }).catch(err => {
+    console.error('Database sync error:', err);
+  });
+}
+
+module.exports = app;
